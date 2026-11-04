@@ -75,7 +75,7 @@ public class YetiCollider : MonoBehaviour
             transform.Translate(direction * speed * Time.deltaTime); //Moves the yeti in "direction" at "speed"
             animator.SetFloat("speed", speed); //Updates the speed parameter within the yeti Animator to trigger the animation
 
-            if (skier.transform.position.y < -52)
+            if (skier.transform.position.y < -51)
             {
                 speed = 0;
             }
@@ -114,7 +114,7 @@ public class YetiCollider : MonoBehaviour
             }
             speed = 0; //Stops the yeti's movement
             //Calls the RestartScene() function with a 5 second timer
-            Invoke("RestartScene", 3f);
+            Invoke("RestartScene", 2.5f);
         }        
     }
 
