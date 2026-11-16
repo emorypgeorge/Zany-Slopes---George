@@ -21,6 +21,7 @@ public class YetiCollider : MonoBehaviour
     public bool moveLeft = false;
     public bool moveDownLeft = false;
     public bool moveUpLeft = false;
+    public GameObject gameOverPanel;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,6 +29,7 @@ public class YetiCollider : MonoBehaviour
     {
         playercontrols = skier.GetComponent<PlayerControls>(); //Creates a reference to our skier's PlayerControls script
         audioSource = GetComponent<AudioSource>(); //Creates a reference to our yeti's AudioSource component
+        gameOverPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -113,6 +115,8 @@ public class YetiCollider : MonoBehaviour
                 audioSource.PlayOneShot(roar); //PlayOneShot plays an audioclip once
             }
             speed = 0; //Stops the yeti's movement
+
+            gameOverPanel.SetActive(true);
             //Calls the RestartScene() function with a 5 second timer
             Invoke("RestartScene", 2.5f);
         }        

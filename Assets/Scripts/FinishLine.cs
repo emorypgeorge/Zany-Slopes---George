@@ -7,11 +7,16 @@ public class FinishLine : MonoBehaviour
     public TimeManager timerHud;
     public GameObject skier;
     private PlayerControls playerControls;
+    public GameObject winPanel;
+    public AudioClip cheer; //The actual sound effect that is played
+    private AudioSource audioSource; //Game component that acts like a speaker, emitting sound effects from the position of the GameObject
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerControls = skier.GetComponent<PlayerControls>();
+        winPanel.SetActive(false);
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void OnCollisionEnter2D(Collision2D collision)
@@ -26,6 +31,13 @@ public class FinishLine : MonoBehaviour
 
             // Call StopTimer() function from timerScript
             timerHud.StopTimer();
+
+            if (!audioSource.isPlaying)
+            {
+                audioSource.PlayOneShot(cheer); //PlayOneShot plays an audioclip once
+            }
+
+            winPanel.SetActive(true);
 
             // Invoke a method with a delay
             Invoke("LoadNextScene", 2.5f); // Change 5f to your desired delay
