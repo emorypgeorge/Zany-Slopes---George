@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class PlayerControls : MonoBehaviour
 {
@@ -12,12 +14,17 @@ public class PlayerControls : MonoBehaviour
     private float currentPushSpeed = 0f;
     public bool inputEnabled = true;
     private Animator animator;
+    public bool hasStarted = false;
+    public AudioSource sfx;
+    public AudioClip bonk;
+    public AudioClip whoosh;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent < Rigidbody2D>(); //Connects the rigid body componet attached to our skier to our script variable
         animator = GetComponent <Animator>(); //Connects the animator component attached to our skier to our script variable
+        sfx = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -35,6 +42,27 @@ public class PlayerControls : MonoBehaviour
         //Get value of vertical input
         float yInput = 0;
         bool isPushing = false;
+
+
+        //If the player has not started moving
+        if (!hasStarted)
+        {
+            //If the player presses the down arrow or S key, the bool changes to true
+            //This prevents this loop of code from running during the next frame
+            //This results in the player movement beginning
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+            {
+                hasStarted = true;
+            }
+            //If the player does not push the down arrow or S key, the player remains still
+            //The "return" keyword here short-circuits all of the remaining code in the
+            //Update() function, resulting in no player movement
+            else
+            {
+                return;
+            }
+        }
+
 
         if (Keyboard.current != null)
         {
@@ -67,10 +95,22 @@ public class PlayerControls : MonoBehaviour
             currentPushSpeed -= pushFriction * Time.deltaTime;
         }
 
+        //If no sfx is playing and the player is pushing, play whoosh sound
+        if (!sfx.isPlaying && isPushing)
+        {
+            sfx.PlayOneShot(whoosh);
+        }
+
         //Updates the animator boolean based on the value of our script isPushing variable
         animator.SetBool("pushing", isPushing);
 
         //yInput subtracts the downhillSpeed (normal movement speed) and the currentPushSpeed so that the skier speeds up downhill when pushing
         rb.linearVelocity = new Vector2(xInput, yInput-downhillSpeed-currentPushSpeed);
+    }
+
+    //Plays bonk sound when skiier collides with an object
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        sfx.PlayOneShot(bonk);
     }
 }

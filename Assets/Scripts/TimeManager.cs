@@ -11,7 +11,9 @@ public class TimeManager : MonoBehaviour
     // Used to track time
     private float elapsedTime;
     // Used to stop timer
-    private bool timerRunning = true;   
+    private bool timerRunning = true;
+    public GameObject skier; //References the skier object in our game world
+    private PlayerControls playercontrols; //References our PlayerControls script that is attached to the skier
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,11 +22,19 @@ public class TimeManager : MonoBehaviour
         int sceneIndex = SceneManager.GetActiveScene().buildIndex;
         string slope = "SLOPE " + sceneIndex.ToString();
         slopeNumber.text = slope;
+        playercontrols = skier.GetComponent<PlayerControls>(); //Creates a reference to our skier's PlayerControls script
     }
 
     // Update is called once per frame
     void Update()
     {
+        //When the hasStarted bool is false, return is executed
+        //This kills any subsequent code in the Update() function until the next frame
+        if (!playercontrols.hasStarted)
+        {
+            return;
+        }
+
         //if timerRunning is true, will track the minutes and seconds each frame and add it as a string variable (formattedTime) in a legible format to the timer Timer text UI GameObject
         if (timerRunning)   // If timerRunning is true, then do the following
         {
