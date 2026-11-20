@@ -48,7 +48,7 @@ public class TimeManager : MonoBehaviour
             int seconds = Mathf.FloorToInt(elapsedTime % 60f);
 
             // Set formattedTime to a string using the minutes and seconds integers
-            string formattedTime = string.Format(" TIME {0:00}:{1:00}", minutes, seconds);
+            string formattedTime = string.Format("TIME {0:00}:{1:00}", minutes, seconds);
             timerText.text = formattedTime; // Set Timer UI text to the formattedTime string (text)
         }
     }

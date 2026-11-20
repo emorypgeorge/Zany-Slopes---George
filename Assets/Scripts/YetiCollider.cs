@@ -22,6 +22,7 @@ public class YetiCollider : MonoBehaviour
     public bool moveDownLeft = false;
     public bool moveUpLeft = false;
     public GameObject gameOverPanel;
+    public float stopHeight;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -77,7 +78,7 @@ public class YetiCollider : MonoBehaviour
             transform.Translate(direction * speed * Time.deltaTime); //Moves the yeti in "direction" at "speed"
             animator.SetFloat("speed", speed); //Updates the speed parameter within the yeti Animator to trigger the animation
 
-            if (skier.transform.position.y < -51)
+            if (skier.transform.position.y < stopHeight)
             {
                 speed = 0;
             }
